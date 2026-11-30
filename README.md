@@ -54,6 +54,7 @@ The battery will charge automatically whenever the logger is connected to a powe
 1. Open the `.ino` file inside that folder
 1. It should show the full code. Click the "Copy raw file" (two overlapping squares) button to the top right of the code
 1. Go back to the Arduino IDE and paste the code into the new, empty sketch
+1. In the menu, select Tools > Manage Libraries or click on the Library icon on the left (row of books). In the "Filter your search..." box, enter "Adafruit LSM6DS". Click on the "Install" button. It will ask whether you want to install library dependencies. Confirm by clicking "Install All". Repeat the filter and install steps for the "Adafruit LIS3MDL", "Adafruit LIS3DH", "Adafruit AHTX0" and "Adafruit BMP5xx" libraries. This covers all sensors available for the challenge
 1. Click the "Verify" button in the top left. Check that there are no error messages
 1. In the menu, select Tools > Serial Monitor. The Serial Monitor displays any data or other messages that the datalogger is sending to your computer
 1. Click the "Upload" button in the top left
