@@ -1,3 +1,33 @@
+# Materials
+
+Most parts can be obtained from Adafruit.
+Some plastic screws and metal hardware (screws, nuts, washers) are also needed.
+STL files for printing a mounting frame are provided.
+There are multiple STL files in the repository, always use the most recent (highest version number).
+
+Main logger parts
+- [Adafruit Feather RP2040 Adalogger - 8MB Flash with microSD Card - STEMMA QT / Qwiic](https://www.adafruit.com/product/5980)
+- [512MB micro SD Memory Card](https://www.adafruit.com/product/5252)
+- [Lithium Ion Polymer Battery with Short Cable - 3.7V 350mAh](https://www.adafruit.com/product/4237)
+- [STEMMA QT / Qwiic JST SH 4-pin Cable - 100mm Long](https://www.adafruit.com/product/4210)
+    
+One of these sensors
+- [Adafruit AHT20 - Temperature & Humidity Sensor Breakout Board - STEMMA QT / Qwiic](https://www.adafruit.com/product/4566)
+- [Adafruit BMP581 I2C or SPI Temperature and Pressure Sensor - STEMMA QT](https://www.adafruit.com/product/6407)
+- [Adafruit LIS3DH Triple-Axis Accelerometer (+-2g/4g/8g/16g)](https://www.adafruit.com/product/2809)
+- [Adafruit Triple-axis Magnetometer - LIS3MDL - STEMMA QT / Qwiic](https://www.adafruit.com/product/4479)
+- [Adafruit LSM6DS3TR-C 6-DoF Accel + Gyro IMU - STEMMA QT / Qwiic](https://www.adafruit.com/product/4503)
+
+Hardware
+- 5 Plastic pan head screws, Phillips #1, 2-56 thread, 1/4 in long
+- 2 steel pan head screws, Phillips #1, 4-40 thread, 1/2 in long
+- 2 steel hex nuts, 4-40 thread
+- 2 steel washers for 4-40 screws
+
+And if you don't already have an SD card reader or USB-C cable
+- [USB Type C microSD Card Reader/Writer](https://www.adafruit.com/product/5212)
+- [USB C to USB C Cable - USB 3.1 Gen 4 with E-Mark - 1 meter long](https://www.adafruit.com/product/4199)
+
 # Preparation
 
 1. Insert the SD card reader into a USB slot on your computer
@@ -89,6 +119,16 @@ The LED color is used to indicate certain issues which may not be immediately ap
 1. Remove the jumper and wait for the LED to turn solid green again
 1. Disconnect the battery from the datalogger
 
-You can now remove the SD card (will require removing the sensor board) from the datalogger and open its contents on a computer.
+You can now remove the SD card (will require removing the sensor board if using a mounting frame v2 or lower) from the datalogger and open its contents on a computer.
 
+# Interpreting data
 
+1. Put the SD card into the SD card reader
+1. Plug the SD card reader into your computer. A new drive should automatically appear
+1. Open the CSV file on that drive. Excel and LibreOffice should recognize the format automatically. Every time the datalogger is reset/restarted, it will create a new file. The files are numbered starting at 0001
+1. Depending on your sensor, the columns represent:
+   - Magnetometer LIS3MDL: time (ms), magnetic field strength x axis (µT), magnetic field strength y axis (µT), magnetic field strength z axis (µT)
+   - Pressure and temperature BMP581: time (ms), temperature (°C), pressure (hPa), altitude above sea level (m)
+   - Acceleration LIS3DH: time (ms), acceleration x axis (m/s²), acceleration y axis (m/s²), acceleration z axis (m/s²)
+   - Acceleration and rotation LSM6DS3TR: time (ms), acceleration x axis (m/s²), acceleration y axis (m/s²), acceleration z axis (m/s²), rate of rotation x axis (rad/s), rate of rotation y axis (rad/s), rate of rotation z axis (rad/s), temperature (°C)
+   - Temperature and humidity AHT20: time (ms), temperature (°C), relative humidity (%)
