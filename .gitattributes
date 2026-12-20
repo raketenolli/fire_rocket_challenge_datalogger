@@ -1,0 +1,4 @@
+datalogger_frame_v2.stp filter=lfs diff=lfs merge=lfs -text
+datalogger_frame_v3.stp filter=lfs diff=lfs merge=lfs -text
+datalogger_frame_v2.stl filter=lfs diff=lfs merge=lfs -text
+datalogger_frame_v3.stl filter=lfs diff=lfs merge=lfs -text
